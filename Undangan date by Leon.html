@@ -1,0 +1,178 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Date Invitation for Gracia</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <style>
+        @import url('https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,700;1,400&family=Poppins:wght@300;400;500;600&display=swap');
+
+        body {
+            font-family: 'Poppins', sans-serif;
+            background-color: #f3f4f6; /* Gray-100 */
+        }
+
+        h1, h2, h3, .serif-text {
+            font-family: 'Playfair Display', serif;
+        }
+
+        .fade-in {
+            animation: fadeIn 1s ease-in-out;
+        }
+
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(20px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+
+        /* Custom scrollbar for a nicer look */
+        ::-webkit-scrollbar {
+            width: 8px;
+        }
+        ::-webkit-scrollbar-track {
+            background: #f1f1f1; 
+        }
+        ::-webkit-scrollbar-thumb {
+            background: #888; 
+            border-radius: 4px;
+        }
+        ::-webkit-scrollbar-thumb:hover {
+            background: #555; 
+        }
+    </style>
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    colors: {
+                        brand: {
+                            gray: '#4b5563',   /* Gray-600 */
+                            lightGray: '#9ca3af', /* Gray-400 */
+                            green: '#10b981',  /* Emerald-500 */
+                            darkGreen: '#047857' /* Emerald-700 */
+                        }
+                    }
+                }
+            }
+        }
+    </script>
+</head>
+<body class="min-h-screen bg-gray-100 flex items-center justify-center p-4">
+
+    <div id="form-container" class="bg-white rounded-2xl shadow-xl max-w-md w-full p-8 fade-in relative overflow-hidden border-t-8 border-brand-green">
+        
+        <!-- Decorative background elements -->
+        <div class="absolute -top-10 -right-10 w-32 h-32 bg-brand-lightGray rounded-full opacity-10"></div>
+        <div class="absolute -bottom-10 -left-10 w-40 h-40 bg-brand-green rounded-full opacity-10"></div>
+
+        <div class="text-center relative z-10 mb-8">
+            <h1 class="text-3xl font-bold text-brand-gray mb-2">Hello my beloved,</h1>
+            <h2 class="text-4xl font-bold text-brand-green italic serif-text">Gracia Christy!</h2>
+            <p class="text-gray-500 mt-4 text-sm">I would love to take you out on a date. Let's make some memories!</p>
+        </div>
+
+        <form id="date-form" class="space-y-6 relative z-10">
+            
+            <!-- Date Picker -->
+            <div>
+                <label for="date-input" class="block text-sm font-medium text-brand-gray mb-1">When are you free?</label>
+                <input type="date" id="date-input" name="date" required 
+                       class="w-full px-4 py-2 border border-gray-300 rounded-lg focus:ring-2 focus:ring-brand-green focus:border-brand-green outline-none transition-colors text-gray-700 bg-gray-50">
+            </div>
+
+            <!-- Activity Selection -->
+            <div>
+                <label class="block text-sm font-medium text-brand-gray mb-2">What would you like to do?</label>
+                <div class="space-y-3">
+                    <label class="flex items-center p-3 border border-gray-200 rounded-lg cursor-pointer hover:bg-gray-50 transition-colors">
+                        <input type="radio" name="activity" value="Nobar (Nonton Bareng)" required class="w-4 h-4 text-brand-green border-gray-300 focus:ring-brand-green">
+                        <span class="ml-3 text-gray-700">🎬 Nobar (Nonton Bareng)</span>
+                    </label>
+                    <label class="flex items-center p-3 border border-gray-200 rounded-lg cursor-pointer hover:bg-gray-50 transition-colors">
+                        <input type="radio" name="activity" value="Mabar (Main Bareng)" required class="w-4 h-4 text-brand-green border-gray-300 focus:ring-brand-green">
+                        <span class="ml-3 text-gray-700">🎮 Mabar (Main Bareng)</span>
+                    </label>
+                    <label class="flex items-center p-3 border border-gray-200 rounded-lg cursor-pointer hover:bg-gray-50 transition-colors">
+                        <input type="radio" name="activity" value="Nongki (Nongkrong)" required class="w-4 h-4 text-brand-green border-gray-300 focus:ring-brand-green">
+                        <span class="ml-3 text-gray-700">☕ Nongki Santai</span>
+                    </label>
+                    <label class="flex items-center p-3 border border-gray-200 rounded-lg cursor-pointer hover:bg-gray-50 transition-colors">
+                        <input type="radio" name="activity" value="Makan Enak" required class="w-4 h-4 text-brand-green border-gray-300 focus:ring-brand-green">
+                        <span class="ml-3 text-gray-700">🍝 Makan Enak</span>
+                    </label>
+                </div>
+            </div>
+
+            <button type="submit" class="w-full bg-brand-gray hover:bg-brand-green text-white font-semibold py-3 px-4 rounded-lg shadow-md transition-all duration-300 transform hover:-translate-y-1">
+                Send Reply 💌
+            </button>
+        </form>
+    </div>
+
+    <div id="invitation-container" class="hidden bg-white rounded-2xl shadow-2xl max-w-md w-full p-8 relative overflow-hidden border-4 border-double border-brand-green text-center">
+        
+        <!-- Decorative invitation elements -->
+        <div class="absolute top-0 left-0 w-full h-full border-2 border-brand-gray opacity-20 pointer-events-none rounded-xl" style="margin: 6px; width: calc(100% - 12px); height: calc(100% - 12px);"></div>
+        
+        <div class="relative z-10 py-6">
+            <h3 class="text-sm font-semibold text-brand-gray tracking-widest uppercase mb-4">Official Date Invitation</h3>
+            
+            <div class="w-16 h-1 mx-auto bg-brand-green mb-6"></div>
+            
+            <p class="text-lg text-gray-600 mb-2">You are officially going on a date with me!</p>
+            
+            <h2 class="text-3xl font-bold text-brand-gray serif-text my-6">Gracia Christy</h2>
+            
+            <div class="bg-gray-50 p-4 rounded-lg border border-gray-200 my-6 inline-block text-left shadow-sm">
+                <p class="mb-2"><span class="font-semibold text-brand-green">📅 Date:</span> <span id="display-date" class="text-gray-700 font-medium"></span></p>
+                <p><span class="font-semibold text-brand-green">✨ Activity:</span> <span id="display-activity" class="text-gray-700 font-medium"></span></p>
+            </div>
+            
+            <p class="text-brand-gray italic font-medium mt-4">"Can't wait to spend time with you!"</p>
+            <p class="text-xs text-gray-400 mt-8">Please take a screenshot of this invitation.</p>
+        </div>
+    </div>
+
+    <script>
+        document.addEventListener('DOMContentLoaded', () => {
+            const form = document.getElementById('date-form');
+            const formContainer = document.getElementById('form-container');
+            const invitationContainer = document.getElementById('invitation-container');
+            
+            const displayDate = document.getElementById('display-date');
+            const displayActivity = document.getElementById('display-activity');
+
+            // Set minimum date to today
+            const today = new Date().toISOString().split('T')[0];
+            document.getElementById('date-input').setAttribute('min', today);
+
+            form.addEventListener('submit', (e) => {
+                e.preventDefault(); // Prevent page reload
+
+                // Get values
+                const selectedDate = document.getElementById('date-input').value;
+                const selectedActivity = document.querySelector('input[name="activity"]:checked').value;
+
+                // Format the date nicely
+                const dateObj = new Date(selectedDate);
+                const options = { weekday: 'long', year: 'numeric', month: 'long', day: 'numeric' };
+                const formattedDate = dateObj.toLocaleDateString('en-US', options);
+
+                // Update invitation content
+                displayDate.textContent = formattedDate;
+                displayActivity.textContent = selectedActivity;
+
+                // Hide form, show invitation with animation
+                formContainer.classList.add('hidden');
+                
+                invitationContainer.classList.remove('hidden');
+                invitationContainer.classList.add('fade-in');
+                
+                // Add a little celebration effect (optional, simple alert replaced by UI change)
+                console.log("Date confirmed for:", formattedDate, "Activity:", selectedActivity);
+            });
+        });
+    </script>
+</body>
+</html>
